@@ -722,7 +722,7 @@ footer .wrap{display:grid;gap:9px}
           <li class="off">Módulos 8–12 (fábrica, bastidores, custos, conta, dinheiro)</li>
           <li class="off">Bônus: cofre de prompts, planilhas e checklists</li>
         </ul>
-        <button class="btn btn-ghost plan-btn" type="button" data-plan-name="Básico — R$ 29,90">Quero o Básico</button>
+        <a class="btn btn-ghost plan-btn" href="https://pay.kiwify.com.br/mSjT5fK" rel="noopener">Quero o Básico</a>
         <p class="micro plan-note">Área de membros na Kiwify · acesso por e-mail</p>
       </article>
 
@@ -742,7 +742,7 @@ footer .wrap{display:grid;gap:9px}
           <li><b>Bônus:</b> cofre de prompts, planilhas, 10 desastres-modelo, checklists</li>
           <li>Acesso vitalício + garantia de 7 dias</li>
         </ul>
-        <button class="btn btn-main plan-btn" type="button" data-plan-name="Completo — R$ 67">Quero o Completo →</button>
+        <a class="btn btn-main plan-btn" href="https://pay.kiwify.com.br/R5gyN7J" rel="noopener">Quero o Completo →</a>
         <p class="micro plan-note">Área de membros na Kiwify · acesso por e-mail</p>
       </article>
     </div>
@@ -855,7 +855,6 @@ footer .wrap{display:grid;gap:9px}
   <div class="wrap">
     <p><b>Fábrica de Minisséries com IA</b> · Frente de prova: @teco.faztudo (Instagram) · EP01 “Apaguei a mansão no casamento”, 27/12/2026.</p>
     <p>Este produto não garante resultados financeiros. Os números exibidos são de produção real, com data, e não representam promessa de desempenho para o comprador. Conteúdo gerado com auxílio de IA é identificado como tal nas postagens ensinadas no curso, conforme as regras das plataformas.</p>
-    <p class="internal">Prévia interna para aprovação — preços R$ 29,90 / R$ 67 aguardando sua confirmação antes de criar os produtos na Kiwify. Botões de compra entram com o link do checkout depois disso.</p>
   </div>
 </footer>
 
@@ -876,12 +875,6 @@ footer .wrap{display:grid;gap:9px}
     toast.textContent=msg;toast.classList.add('show');
     clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},3600);
   }
-  // botões de plano (prévia: checkout entra após confirmação)
-  document.querySelectorAll('.plan-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      showToast('Plano escolhido: '+btn.getAttribute('data-plan-name')+'. Na página publicada, este botão abre o checkout da Kiwify.');
-    });
-  });
   // copiar palavra-chave
   var copyBtn=document.getElementById('copyKw');
   copyBtn.addEventListener('click',function(){

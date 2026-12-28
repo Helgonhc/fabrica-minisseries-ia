@@ -220,8 +220,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
       (async()=>{
         const v=document.getElementById('aula-video'),st=document.getElementById('aula-status');
         try{
-          const r=await fetch('aula-gratis.b64'); if(!r.ok) throw new Error(r.status);
-          const b64=(await r.text()).trim();
+          let b64='';
+          for(let p=0;p<13;p++){
+            const r=await fetch('aula-parte-'+String(p).padStart(2,'0')+'.b64');
+            if(!r.ok) throw new Error(r.status);
+            b64+=(await r.text()).trim();
+            st.textContent='Carregando a videoaula… '+Math.round((p+1)/13*100)+'%';
+          }
           const bin=atob(b64),bytes=new Uint8Array(bin.length);
           for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
           v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
